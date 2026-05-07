@@ -1,0 +1,702 @@
+[
+  {
+    "id": "CMA-137259",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Mme L . . . (Laure Borreau)",
+      "artist": "Gustave Courbet (French, 1819–1877)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on fabric"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1962.2/1962.2_web.jpg",
+    "archivalNotes": "创作年份: 1863。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-149410",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "In the Waves (Dans les Vagues)",
+      "artist": "Paul Gauguin (French, 1848–1903)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on fabric"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1978.63/1978.63_web.jpg",
+    "archivalNotes": "创作年份: 1889。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-125249",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "The Large Plane Trees (Road Menders at Saint-Rémy)",
+      "artist": "Vincent van Gogh (Dutch, 1853–1890)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on fabric"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1947.209/1947.209_web.jpg",
+    "archivalNotes": "创作年份: 1889。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-135299",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Adeline Ravoux",
+      "artist": "Vincent van Gogh (Dutch, 1853–1890)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on fabric"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1958.31/1958.31_web.jpg",
+    "archivalNotes": "创作年份: 1890。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-135382",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "The Red Kerchief",
+      "artist": "Claude Monet (French, 1840–1926)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on fabric"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1958.39/1958.39_web.jpg",
+    "archivalNotes": "创作年份: c. 1868–73。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-125104",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Frieze of Dancers",
+      "artist": "Edgar Degas (French, 1834–1917)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on fabric"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1946.83/1946.83_web.jpg",
+    "archivalNotes": "创作年份: c. 1895。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-126769",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Fight Between a Tiger and a Buffalo",
+      "artist": "Henri Rousseau (French, 1844–1910)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on fabric"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1949.186/1949.186_web.jpg",
+    "archivalNotes": "创作年份: 1908。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-135214",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "The Troubadour",
+      "artist": "Honoré Daumier (French, 1808–1879)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on fabric"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1958.23/1958.23_web.jpg",
+    "archivalNotes": "创作年份: 1868–73。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-136510",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Water Lilies (Agapanthus)",
+      "artist": "Claude Monet (French, 1840–1926)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on canvas"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1960.81/1960.81_web.jpg",
+    "archivalNotes": "创作年份: c. 1915–26。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-147017",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Branch Hill Pond, Hampstead",
+      "artist": "John Constable (British, 1776–1837)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on canvas"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1972.48/1972.48_web.jpg",
+    "archivalNotes": "创作年份: 1828。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-149665",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Ruin by the Sea",
+      "artist": "Arnold Böcklin (Swiss, 1827–1901)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on fabric"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1979.57/1979.57_web.jpg",
+    "archivalNotes": "创作年份: 1881。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-128392",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Edge of the Woods Near L'Hermitage, Pontoise",
+      "artist": "Camille Pissarro (French, 1830–1903)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on fabric"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1951.356/1951.356_web.jpg",
+    "archivalNotes": "创作年份: 1879。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-155860",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "The Young Eastern Woman",
+      "artist": "Friedrich Amerling (Austrian, 1803–1887)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on fabric"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1991.163/1991.163_web.jpg",
+    "archivalNotes": "创作年份: 1838。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-138464",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Cupid and Psyche",
+      "artist": "Jacques-Louis David (French, 1748–1825)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on canvas"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1962.37/1962.37_web.jpg",
+    "archivalNotes": "创作年份: 1817。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-140078",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "La Cervara, the Roman Campagna",
+      "artist": "Jean Baptiste Camille Corot (French, 1796–1875)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on fabric"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1963.91/1963.91_web.jpg",
+    "archivalNotes": "创作年份: c. 1830–31。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-98627",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "The Age of Bronze",
+      "artist": "Auguste Rodin (French, 1840–1917)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "bronze"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1918.328/1918.328_web.jpg",
+    "archivalNotes": "创作年份: 1875–76。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-142792",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Wrestlers in a Circus",
+      "artist": "Ernst Ludwig Kirchner (German, 1880–1938)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on canvas"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1966.49/1966.49_web.jpg",
+    "archivalNotes": "创作年份: 1909。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-115405",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "The Pigeon Tower at Bellevue",
+      "artist": "Paul Cezanne (French, 1839–1906)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on fabric"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1936.19/1936.19_web.jpg",
+    "archivalNotes": "创作年份: 1890。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-135310",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Two Poplars in the Alpilles near Saint-Rémy",
+      "artist": "Vincent van Gogh (Dutch, 1853–1890)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on fabric"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1958.32/1958.32_web.jpg",
+    "archivalNotes": "创作年份: 1889。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-122351",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "The Burning of the Houses of Lords and Commons, 16 October 1834",
+      "artist": "Joseph Mallord William Turner (British, 1775–1851)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on canvas"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1942.647/1942.647_web.jpg",
+    "archivalNotes": "创作年份: 1835。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-135336",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Berthe Morisot with a Muff",
+      "artist": "Édouard Manet (French, 1832–1883)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on canvas"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1958.34/1958.34_web.jpg",
+    "archivalNotes": "创作年份: c. 1871–72。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-135185",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Mount Sainte-Victoire",
+      "artist": "Paul Cezanne (French, 1839–1906)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on fabric"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1958.21/1958.21_web.jpg",
+    "archivalNotes": "创作年份: c. 1904。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-121188",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Romaine Lacaux",
+      "artist": "Pierre-Auguste Renoir (French, 1841–1919)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on fabric"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1942.1065/1942.1065_web.jpg",
+    "archivalNotes": "创作年份: 1864。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-123168",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "The Call",
+      "artist": "Paul Gauguin (French, 1848–1903)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on fabric"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1943.392/1943.392_web.jpg",
+    "archivalNotes": "创作年份: 1902。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-142298",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Antiochus and Stratonice",
+      "artist": "Jean-Auguste-Dominique Ingres (French, 1780–1867)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on linen"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1966.13/1966.13_web.jpg",
+    "archivalNotes": "创作年份: c. 1838。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-173641",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Rest",
+      "artist": "William Adolphe Bouguereau (French, 1825–1905)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on fabric"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1915.722/1915.722_web.jpg",
+    "archivalNotes": "创作年份: 1879。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-128072",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Reading",
+      "artist": "Berthe Morisot (French, 1841–1895)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on canvas"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1950.89/1950.89_web.jpg",
+    "archivalNotes": "创作年份: 1873。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-146416",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Noah:  The Eve of the Deluge",
+      "artist": "John Linnell (British, 1792–1882)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on canvas"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1972.119/1972.119_web.jpg",
+    "archivalNotes": "创作年份: 1848。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-130457",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Under the Trees (from \"The Public Gardens\")",
+      "artist": "Édouard Vuillard (French, 1868–1940)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "distemper on fabric"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1953.212/1953.212_web.jpg",
+    "archivalNotes": "创作年份: 1894。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-143775",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Terpsichore Lyran (Muse of Lyric Poetry)",
+      "artist": "Antonio Canova (Italian, 1757–1822)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "marble"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1968.212/1968.212_web.jpg",
+    "archivalNotes": "创作年份: 1816。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-148297",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "The Large Tree",
+      "artist": "Paul Gauguin (French, 1848–1903)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on fabric"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1975.263/1975.263_web.jpg",
+    "archivalNotes": "创作年份: 1891。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-163042",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Apollo, God of Light, Eloquence, Poetry, and the Fine Arts with Urania, Muse of Astronomy",
+      "artist": "Charles Meynier (French, 1768–1832)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on canvas"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/2003.6.3/2003.6.3_web.jpg",
+    "archivalNotes": "创作年份: 1798。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-163043",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Calliope, Muse of Epic Poetry",
+      "artist": "Charles Meynier (French, 1768–1832)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on canvas"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/2003.6.4/2003.6.4_web.jpg",
+    "archivalNotes": "创作年份: 1798。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-155871",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "A Eunuch's Dream",
+      "artist": "Jean Lecomte du Nouÿ (French, 1842–1923)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on wood"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1991.173/1991.173_web.jpg",
+    "archivalNotes": "创作年份: 1874。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-128074",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Café Wepler",
+      "artist": "Édouard Vuillard (French, 1868–1940)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on fabric"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1950.90/1950.90_web.jpg",
+    "archivalNotes": "创作年份: c. 1908–10, reworked in 1912。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-135173",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "The Brook",
+      "artist": "Paul Cezanne (French, 1839–1906)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on fabric"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1958.20/1958.20_web.jpg",
+    "archivalNotes": "创作年份: c. 1895–1900。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-123435",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Sophie Crouzet",
+      "artist": "Louis Hersent (French, 1777–1860)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on fabric"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1943.659/1943.659_web.jpg",
+    "archivalNotes": "创作年份: c. 1801。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-95287",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Summer",
+      "artist": "Pierre Puvis de Chavannes (French, 1824–1898)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on fabric"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1916.1056/1916.1056_web.jpg",
+    "archivalNotes": "创作年份: 1891。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-92844",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Blessing of a Yacht on the Belon River",
+      "artist": "Maurice Denis (French, 1870–1943)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on canvas"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/2020.110/2020.110_web.jpg",
+    "archivalNotes": "创作年份: 1899。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-148963",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Madeleine Lerolle and Her Daughter Yvonne",
+      "artist": "Albert Besnard (French, 1849–1934)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on fabric"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1977.120/1977.120_web.jpg",
+    "archivalNotes": "创作年份: c. 1879–80。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-143278",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Composition with Red, Yellow, and Blue",
+      "artist": "Piet Mondrian (Dutch, 1872–1944)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on canvas"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1967.215/1967.215_web.jpg",
+    "archivalNotes": "创作年份: 1927。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-141168",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Panoramic View of the Alps, Les Dents du Midi",
+      "artist": "Gustave Courbet (French, 1819–1877)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on fabric"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1964.420/1964.420_web.jpg",
+    "archivalNotes": "创作年份: 1877。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-148966",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "The Boatyard",
+      "artist": "Jean-Charles Cazin (French, 1841–1901)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on fabric"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1977.123/1977.123_web.jpg",
+    "archivalNotes": "创作年份: c. 1875。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-95272",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Gardener's House at Antibes",
+      "artist": "Claude Monet (French, 1840–1926)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on fabric"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1916.1044/1916.1044_web.jpg",
+    "archivalNotes": "创作年份: 1888。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-100824",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Heroic Head of Pierre de Wissant, One of the Burghers of Calais",
+      "artist": "Auguste Rodin (French, 1840–1917)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "bronze"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1920.120/1920.120_web.jpg",
+    "archivalNotes": "创作年份: 1886。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-128394",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Portrait of a Woman",
+      "artist": "Amedeo Modigliani (Italian, 1884–1920)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on canvas"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1951.358/1951.358_web.jpg",
+    "archivalNotes": "创作年份: c. 1917–18。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-128363",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Villerville Seen from Le Ratier",
+      "artist": "Charles François Daubigny (French, 1817–1878)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on fabric"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1951.323/1951.323_web.jpg",
+    "archivalNotes": "创作年份: 1855。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-150841",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "A Painter",
+      "artist": "Ernest Meissonier (French, 1815–1891)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on mahogany"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1982.247/1982.247_web.jpg",
+    "archivalNotes": "创作年份: 1855。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-135238",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Paul Lafond and Alphonse Cherfils Examining a Painting",
+      "artist": "Edgar Degas (French, 1834–1917)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on wood panel"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1958.25/1958.25_web.jpg",
+    "archivalNotes": "创作年份: c. 1878–80。来源: Cleveland Museum of Art"
+  },
+  {
+    "id": "CMA-150083",
+    "source": "cma_archive",
+    "basicInfo": {
+      "name": "Seaside (July: Specimen of a Portrait)",
+      "artist": "James Tissot (French, 1836–1902)",
+      "category": "Modern Art"
+    },
+    "physicalAttributes": {
+      "material": "oil on fabric"
+    },
+    "imageUrl": "https://openaccess-cdn.clevelandart.org/1980.288/1980.288_web.jpg",
+    "archivalNotes": "创作年份: 1878。来源: Cleveland Museum of Art"
+  }
+]

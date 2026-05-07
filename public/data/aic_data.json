@@ -1,0 +1,104 @@
+[
+  {
+    "id": "MASTERPIECE-001",
+    "source": "wikimedia_archive",
+    "basicInfo": {
+      "name": "The Starry Night",
+      "artist": "Vincent van Gogh (Dutch, 1853–1890)",
+      "category": "Artwork"
+    },
+    "physicalAttributes": {
+      "material": "Oil on canvas"
+    },
+    "aestheticOntology": {
+      "dominantColor": "hsl(217, 44%, 32%)"
+    },
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/800px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+    "archivalNotes": "创作时间: 1889。典型的冬季冷峻色调，高对比度。"
+  },
+  {
+    "id": "MASTERPIECE-002",
+    "source": "wikimedia_archive",
+    "basicInfo": {
+      "name": "Water Lilies",
+      "artist": "Claude Monet (French, 1840–1926)",
+      "category": "Artwork"
+    },
+    "physicalAttributes": {
+      "material": "Oil on canvas"
+    },
+    "aestheticOntology": {
+      "dominantColor": "hsl(183, 30%, 45%)"
+    },
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Claude_Monet%2C_Water_Lilies%2C_1916.jpg/800px-Claude_Monet%2C_Water_Lilies%2C_1916.jpg",
+    "archivalNotes": "创作时间: 1916。夏季型柔和明度，水波的光影解构。"
+  },
+  {
+    "id": "MASTERPIECE-003",
+    "source": "wikimedia_archive",
+    "basicInfo": {
+      "name": "The Kiss",
+      "artist": "Gustav Klimt (Austrian, 1862–1918)",
+      "category": "Artwork"
+    },
+    "physicalAttributes": {
+      "material": "Oil and gold leaf on canvas"
+    },
+    "aestheticOntology": {
+      "dominantColor": "hsl(45, 80%, 45%)"
+    },
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg/800px-The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg",
+    "archivalNotes": "创作时间: 1907-1908。秋季型浓郁金棕色，强烈的材质量感。"
+  },
+  {
+    "id": "MASTERPIECE-004",
+    "source": "wikimedia_archive",
+    "basicInfo": {
+      "name": "Girl with a Pearl Earring",
+      "artist": "Johannes Vermeer (Dutch, 1632–1675)",
+      "category": "Artwork"
+    },
+    "physicalAttributes": {
+      "material": "Oil on canvas"
+    },
+    "aestheticOntology": {
+      "dominantColor": "hsl(210, 50%, 20%)"
+    },
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/1665_Girl_with_a_Pearl_Earring.jpg/800px-1665_Girl_with_a_Pearl_Earring.jpg",
+    "archivalNotes": "创作时间: 1665。冬季型极致黑蓝对比，视觉焦点锚定。"
+  },
+  {
+    "id": "MASTERPIECE-005",
+    "source": "wikimedia_archive",
+    "basicInfo": {
+      "name": "Impression, Sunrise",
+      "artist": "Claude Monet (French, 1840–1926)",
+      "category": "Artwork"
+    },
+    "physicalAttributes": {
+      "material": "Oil on canvas"
+    },
+    "aestheticOntology": {
+      "dominantColor": "hsl(15, 85%, 60%)"
+    },
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Monet_-_Impression%2C_Sunrise.jpg/800px-Monet_-_Impression%2C_Sunrise.jpg",
+    "archivalNotes": "创作时间: 1872。春季型高明度暖色，打破轮廓线。"
+  },
+  {
+    "id": "MASTERPIECE-006",
+    "source": "wikimedia_archive",
+    "basicInfo": {
+      "name": "A Sunday on La Grande Jatte",
+      "artist": "Georges Seurat (French, 1859–1891)",
+      "category": "Artwork"
+    },
+    "physicalAttributes": {
+      "material": "Oil on canvas"
+    },
+    "aestheticOntology": {
+      "dominantColor": "hsl(100, 30%, 40%)"
+    },
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg/800px-A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg",
+    "archivalNotes": "创作时间: 1884。点彩画派，视觉混色理论的巅峰表现。"
+  }
+]
