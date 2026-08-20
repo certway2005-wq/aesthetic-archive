@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import SiteShell from './SiteShell';
 
 export default function RootLayout({
   children,
@@ -21,27 +21,20 @@ export default function RootLayout({
           ::-webkit-scrollbar-track { background: transparent; }
           ::-webkit-scrollbar-thumb { background: #e5e5e5; border-radius: 10px; }
           ::-webkit-scrollbar-thumb:hover { background: #ccc; }
+          body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+            opacity: .035;
+            mix-blend-mode: multiply;
+          }
+          .guide-scroll { scroll-snap-type: y proximity; }
         `}</style>
       </head>
       <body className="bg-[#F9FAFB] text-neutral-900 font-sans min-h-screen flex flex-col">
-        <nav className="bg-white border-b border-neutral-200 sticky top-0 z-50 shadow-sm">
-          <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-            <div className="font-bold text-xl tracking-tighter italic flex items-center gap-2">
-              <span className="bg-black text-white px-2 py-0.5 rounded text-sm">CF</span>
-              CHICKENFUR <span className="text-neutral-400 font-normal">ARCHIVE</span>
-            </div>
-            {/* 💡 这里增加了新的色彩展厅入口 */}
-            <div className="flex gap-8 text-sm font-bold text-neutral-400">
-              <Link href="/" className="hover:text-black transition-colors">服饰馆 (The Met)</Link>
-              <Link href="/aesthetic" className="hover:text-black transition-colors">现代艺术 (CMA)</Link>
-              <Link href="/wardrobe" className="hover:text-black transition-colors">私人衣橱</Link>
-              <Link href="/chat" className="hover:text-indigo-600 text-indigo-400 transition-colors">✨ 风格解构室</Link>
-            </div>
-          </div>
-        </nav>
-        <main className="flex-1">
-          {children}
-        </main>
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   )
