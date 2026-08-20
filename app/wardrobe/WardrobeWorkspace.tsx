@@ -192,6 +192,9 @@ export default function WardrobeWorkspace() {
               || currentWardrobe.rawSetting
               || '先把衣服记下来。录得多一些以后，再看颜色、版型和搭配关系。'}
           </p>
+          <p className="mt-3 text-xs leading-6 text-neutral-400">
+            衣橱数据仅保存在当前浏览器，不会自动同步到其他设备。
+          </p>
         </div>
         <span className="font-mono text-xs tracking-[0.12em] text-neutral-400">{availableEntries.length} ITEMS</span>
       </header>

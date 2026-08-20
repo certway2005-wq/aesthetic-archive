@@ -5,10 +5,10 @@ import { useEffect, useRef, useState } from 'react';
 type ConceptDemo = 'entry' | 'map' | 'multi';
 
 const styleNodes = [
-  { name: '极简', value: 61, left: '18%', top: '24%' },
-  { name: '自然', value: 72, left: '52%', top: '14%' },
-  { name: '复古', value: 43, left: '68%', top: '57%' },
-  { name: '浪漫', value: 17, left: '24%', top: '67%' },
+  { name: '极简', left: '18%', top: '24%' },
+  { name: '自然', left: '52%', top: '14%' },
+  { name: '复古', left: '68%', top: '57%' },
+  { name: '浪漫', left: '24%', top: '67%' },
 ];
 
 const styleReasons: Record<string, string[]> = {
@@ -25,12 +25,12 @@ const wardrobeTypes = [
   { id: 'inspiration', title: '灵感收藏', description: '先收下还没有拥有的衣服和方向。', defaultName: '灵感收藏' },
 ];
 
-function ConceptHeading({ title, description }: { title: string; description: string }) {
+function ConceptHeading({ title, description, note = '概念演示，暂未接入真实计算' }: { title: string; description: string; note?: string }) {
   return (
     <div className="mb-9 max-w-3xl">
       <h3 className="font-serif text-3xl tracking-tight text-neutral-950 sm:text-4xl">{title}</h3>
       <p className="mt-4 text-sm leading-7 text-neutral-500 sm:text-base">{description}</p>
-      <p className="mt-5 font-mono text-[9px] tracking-[0.16em] text-neutral-400">概念演示，暂未接入真实计算</p>
+      <p className="mt-5 font-mono text-[9px] tracking-[0.16em] text-neutral-400">{note}</p>
     </div>
   );
 }
@@ -45,9 +45,11 @@ export default function ConceptPreviews({ only }: { only?: ConceptDemo }) {
   const [selectedWardrobeType, setSelectedWardrobeType] = useState<string | null>(null);
   const [newWardrobeName, setNewWardrobeName] = useState('');
   const [createdWardrobe, setCreatedWardrobe] = useState<string | null>(null);
+  const [showComparison, setShowComparison] = useState(false);
+  const [selectedLongTermQuestion, setSelectedLongTermQuestion] = useState<string | null>(null);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const entryTags = ['棕色', '下装', '直筒', '宽松', '春秋', '复古'];
-  const shouldShow = (demo: ConceptDemo) => !only || only === demo;
+  const shouldShow = (demo: ConceptDemo) => only ? only === demo : demo === 'map';
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
@@ -74,7 +76,7 @@ export default function ConceptPreviews({ only }: { only?: ConceptDemo }) {
   return (
     <div className="space-y-24 sm:space-y-32">
       {shouldShow('entry') && <section>
-        <ConceptHeading title="说一句，就可以先把它记下来" description="现在录一件衣服还要自己填不少信息。我还想试试看，让用户先照平时的说法描述，系统整理好以后再确认。" />
+        <ConceptHeading title="说一句，先让系统整理" description="用户可以照平时的说法描述衣服。AI 把类别、颜色、材质、季节、风格和场景整理到确认表单，人检查过以后再保存。" note="功能说明演示，不会改动真实衣橱" />
         <div className="grid gap-8 border-y border-neutral-300 py-8 md:grid-cols-[minmax(0,1.1fr)_minmax(16rem,0.9fr)] md:gap-12">
           <div>
             <label htmlFor={`concept-entry-${only ?? 'all'}`} className="font-mono text-[9px] tracking-[0.16em] text-neutral-400">描述这件衣服</label>
@@ -102,11 +104,11 @@ export default function ConceptPreviews({ only }: { only?: ConceptDemo }) {
             {entryStage === 'confirmed' && <p className="mt-8 text-sm leading-7 text-neutral-500">演示到这里就结束了。这件衣服没有被写进真实衣橱。</p>}
           </div>
         </div>
-        <p className="mt-5 text-xs leading-6 text-neutral-400">概念演示，暂未接入真实衣物解析，也不会写入 localStorage。</p>
+        <p className="mt-5 text-xs leading-6 text-neutral-400">真实录入会在确认后保存；这里仅演示整理过程，不会写入浏览器数据。</p>
       </section>}
 
       {shouldShow('map') && <section>
-        <ConceptHeading title="衣橱不一定只是一张清单" description="衣服录得多一些以后，我会想看看自己是不是总在买相近的颜色和版型，也想知道几件看起来不太一样的衣服有没有关系。" />
+        <ConceptHeading title="衣橱里的关系会不会慢慢显现" description="衣服积累得更多以后，我想看看颜色、版型、材质和风格之间会不会形成一些稳定关系：是不是总在买相近的颜色，或者几件看起来不同的衣服其实共享某种特征。" />
         <div className="grid gap-10 border-y border-neutral-300 py-8 md:grid-cols-[minmax(0,1.15fr)_minmax(17rem,0.85fr)] md:gap-12">
           <div className="relative min-h-[340px] overflow-hidden bg-[#f7f5f1]">
             <svg aria-hidden viewBox="0 0 600 340" className="absolute inset-0 h-full w-full text-[#b8aa98]">
@@ -119,7 +121,7 @@ export default function ConceptPreviews({ only }: { only?: ConceptDemo }) {
             {styleNodes.map((node) => (
               <button key={node.name} type="button" aria-label={node.name} onClick={() => { setSelectedStyle(node.name); setSelectedGarment(null); }} style={{ left: node.left, top: node.top }} className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full border bg-[#F9FAFB] px-4 py-3 text-center transition duration-300 ${selectedStyle === node.name ? 'scale-110 border-[#765f4b] text-[#5f4d3e] shadow-[0_0_0_8px_rgba(118,95,75,0.08)]' : 'border-neutral-300 text-neutral-500 hover:border-neutral-600'}`}>
                 <span className="block font-serif text-base">{node.name}</span>
-                <span className="mt-1 block font-mono text-[9px]">{node.value}%</span>
+                <span className="mt-1 block font-mono text-[9px]">示意</span>
               </button>
             ))}
           </div>
@@ -141,7 +143,7 @@ export default function ConceptPreviews({ only }: { only?: ConceptDemo }) {
       </section>}
 
       {shouldShow('multi') && <section>
-        <ConceptHeading title="不一定只有“我的衣橱”" description="同一套整理方式也可以留给一段旅行、一个共同生活的空间，或者创作中的角色。这里还没做成真正的多衣橱。" />
+        <ConceptHeading title="不一定只有“我的衣橱”" description="衣橱可以留给一段旅行、一个共同生活的空间，或者创作中的角色。衣物仍保留来源，也可以设置一起用、可借或参考。" note="功能说明演示，不会改动真实衣橱" />
         <div className="border-y border-neutral-300 py-8">
           <div className="flex flex-wrap items-stretch gap-4">
             <div className="flex min-h-40 w-44 flex-col justify-between border border-neutral-300 bg-white p-5">
@@ -183,7 +185,45 @@ export default function ConceptPreviews({ only }: { only?: ConceptDemo }) {
             </div>
           )}
         </div>
-        <p className="mt-5 text-xs leading-6 text-neutral-400">概念演示，正式多衣橱功能尚未接入，不会改动 Personal Gallery。</p>
+        <p className="mt-5 text-xs leading-6 text-neutral-400">真实衣橱可以建立或暂停关系；这里只生成页面里的空封面，不会改动 Personal Gallery。</p>
+      </section>}
+
+      {!only && <section>
+        <ConceptHeading title="不同衣橱之间能不能被拿来比较" description="王小丽一次只在一个衣橱的上下文里工作。我还想试试由用户主动发起一次跨衣橱比较，同时明确允许她查看哪两个衣橱。" />
+        <div className="border-y border-neutral-300 py-8">
+          <div className="grid gap-px bg-neutral-300 sm:grid-cols-2">
+            {[
+              ['我的日常衣橱', '真实日常记录'],
+              ['Irene', '角色衣橱'],
+            ].map(([name, description]) => (
+              <div key={name} className="bg-[#F9FAFB] p-6">
+                <p className="font-serif text-xl text-neutral-900">{name}</p>
+                <p className="mt-2 text-xs text-neutral-400">{description}</p>
+              </div>
+            ))}
+          </div>
+          <button type="button" onClick={() => setShowComparison((value) => !value)} className="mt-6 border-b border-neutral-900 pb-1 text-sm text-neutral-900">试着发起一次跨衣橱比较</button>
+          {showComparison && <p className="mt-6 max-w-2xl border-l border-[#9c8872] pl-4 text-sm leading-7 text-neutral-500">例如可以问：“我的日常衣橱和 Irene 的风格有什么区别？”这需要一次明确授权，不会改变平时按衣橱隔离的读取方式。</p>}
+        </div>
+      </section>}
+
+      {!only && <section>
+        <ConceptHeading title="长期变化能留下什么线索" description="衣橱有了足够长的真实记录以后，才有可能看见购买和使用习惯。这里没有现成的数据看板，也不会拿示例冒充结论。" />
+        <div className="grid gap-8 border-y border-neutral-300 py-8 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+          <div className="divide-y divide-neutral-200 border-y border-neutral-300">
+            {[
+              '哪些衣服很少被使用？',
+              '哪些颜色和版型反复购买？',
+              '新衣服是在补足衣橱，还是和已有衣服高度重复？',
+            ].map((question) => (
+              <button key={question} type="button" onClick={() => setSelectedLongTermQuestion(question)} className={`w-full py-4 text-left text-sm leading-6 transition ${selectedLongTermQuestion === question ? 'text-neutral-950' : 'text-neutral-500 hover:text-neutral-800'}`}>{question}</button>
+            ))}
+          </div>
+          <div className="border-l border-neutral-300 pl-6 sm:pl-8">
+            <p className="font-serif text-xl leading-8 text-neutral-700">{selectedLongTermQuestion ?? '也可以观察哪些一起用或可借的衣物，经常出现在真实搭配里。'}</p>
+            <p className="mt-5 text-sm leading-7 text-neutral-400">要回答这些问题，需要持续记录衣物和使用情况。页面暂时只把问题摆出来。</p>
+          </div>
+        </div>
       </section>}
     </div>
   );

@@ -84,7 +84,7 @@ export default function FirstVisitGuide({ onClose }: { onClose: () => void }) {
       </GuideScreen>
 
       <GuideScreen>
-        <ScreenLabel number="06" text="这里还只是一个想法" />
+        <ScreenLabel number="06" text="先从一件衣服开始" />
         <ConceptPreviews only="entry" />
       </GuideScreen>
 
@@ -94,7 +94,7 @@ export default function FirstVisitGuide({ onClose }: { onClose: () => void }) {
       </GuideScreen>
 
       <GuideScreen>
-        <ScreenLabel number="08" text="也许还可以有别的衣橱" />
+        <ScreenLabel number="08" text="衣橱也可以属于不同的生活片段" />
         <ConceptPreviews only="multi" />
       </GuideScreen>
 

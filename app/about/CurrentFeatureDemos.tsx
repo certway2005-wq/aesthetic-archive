@@ -173,7 +173,7 @@ export default function CurrentFeatureDemos({ only }: { only?: CurrentDemo }) {
   return (
     <div className="space-y-24 sm:space-y-32">
       {shouldShow('public') && <section>
-        <FeatureHeading title="Public Archive" description="从公共博物馆馆藏中浏览服饰、材质和视觉参考。" />
+        <FeatureHeading title="Public Archive" description="浏览 Met 公共服饰馆藏，把材质、服装和视觉细节当作外部参考。喜欢的记录可以保存进衣橱，但会标成参考，不会被当作自己真正拥有的衣服。" />
         <div className="grid gap-px overflow-hidden border-y border-neutral-300 bg-neutral-300 sm:grid-cols-3">
           {archiveItems.length === 0 ? (
             <p className="bg-[#F9FAFB] p-6 text-sm text-neutral-400 sm:col-span-3">正在读取馆藏资料……</p>
@@ -206,7 +206,7 @@ export default function CurrentFeatureDemos({ only }: { only?: CurrentDemo }) {
                 <div><dt className="font-mono text-[9px] uppercase tracking-widest text-neutral-400">年代</dt><dd className="mt-1">{extractYear(selectedArchive.archivalNotes)}</dd></div>
                 <div><dt className="font-mono text-[9px] uppercase tracking-widest text-neutral-400">材质</dt><dd className="mt-1">{selectedArchive.physicalAttributes?.material ?? '未记录'}</dd></div>
               </dl>
-              <p className="mt-6 max-w-2xl text-sm leading-7 text-neutral-500">这条馆藏提供材质、轮廓和年代上的参考。它会和私人衣橱分开放，用户不需要真的拥有这件东西。</p>
+              <p className="mt-6 max-w-2xl text-sm leading-7 text-neutral-500">这条馆藏提供材质、轮廓和年代上的参考。保存以后也仍是 reference，不会混进真正拥有的衣物里。</p>
             </div>
             {extractArchiveUrl(selectedArchive.archivalNotes) && (
               <a href={extractArchiveUrl(selectedArchive.archivalNotes) ?? '#'} target="_blank" rel="noreferrer" className="self-end border-b border-neutral-900 pb-1 text-xs text-neutral-800">查看原始馆藏 ↗</a>
@@ -258,7 +258,17 @@ export default function CurrentFeatureDemos({ only }: { only?: CurrentDemo }) {
       </section>}
 
       {shouldShow('personal') && <section>
-        <FeatureHeading title="Personal Gallery" description="把私人衣物保存成有类别、材质、季节和厚度等信息的个人档案。" />
+        <FeatureHeading title="Personal Gallery" description="先用自然语言描述一件衣服，AI 会整理类别、颜色、材质、季节、风格和场景；用户确认后，它才会保存进衣橱。" />
+        <div className="mb-9 grid gap-6 border-y border-neutral-300 py-6 text-sm leading-7 text-neutral-600 sm:grid-cols-2 sm:gap-10">
+          <div>
+            <p className="font-serif text-lg text-neutral-900">“棕色宽松直筒裤，春秋穿，偏休闲复古。”</p>
+            <p className="mt-3">系统先整理成可以修改的普通表单。名字或标签不对，可以全部改掉，再确认保存。</p>
+          </div>
+          <div>
+            <p>一个人也可以有多衣橱：日常、旅行、共同使用的空间、角色设定或灵感参考，不必都塞进同一张清单。</p>
+            <p className="mt-3">衣物仍保留自己的来源和归属。不同衣橱之间可以设置一起用、可借或参考。</p>
+          </div>
+        </div>
         <div className="grid gap-10 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
           <div>
             <p className="mb-4 font-mono text-[9px] uppercase tracking-[0.16em] text-neutral-400">{usingWardrobeFallback ? '当前使用页面示例衣物' : '读取当前浏览器中的私人衣橱'}</p>
@@ -298,7 +308,7 @@ export default function CurrentFeatureDemos({ only }: { only?: CurrentDemo }) {
                     <span key={item.id} className="border border-[#b8a793] bg-[#f3eee8] px-3 py-2 text-xs text-[#624f3f]">{item.basicInfo?.name}</span>
                   ))}
                 </div>
-                <p className="mt-5 text-xs leading-6 text-neutral-400">搭配关系为概念演示，暂未接入真实计算。</p>
+                <p className="mt-5 text-xs leading-6 text-neutral-400">Victor 的白衬衫可以让 Irene 借用，但原始记录仍属于 Victor。两个衣橱隔离时，关系会保留，衣服不会继续出现在 Irene 的列表里。</p>
               </div>
             )}
           </div>
@@ -306,7 +316,8 @@ export default function CurrentFeatureDemos({ only }: { only?: CurrentDemo }) {
       </section>}
 
       {shouldShow('assistant') && <section>
-        <FeatureHeading title="AI Assistant" description="每次提问最多带上 10 件私人衣物和 10 条相关馆藏，再交给模型回答。" />
+        <FeatureHeading title="AI Assistant" description="王小丽是同一个衣橱助手。切换衣橱时，她会跟着换到对应的衣橱上下文，再从这次允许使用的衣物和参考里挑选信息。" />
+        <p className="mb-8 max-w-3xl text-sm leading-7 text-neutral-500">例如在 Irene 的衣橱里，她可以看到 Irene 自己的衣服，以及 Victor 允许她一起用或借用的白衬衫。被隔离的其他衣橱不会直接进入这次回答。</p>
         <div className="grid gap-10 border-y border-neutral-300 py-8 md:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] md:py-10">
           <div>
             <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-neutral-400">选择一个示例问题</p>
@@ -323,13 +334,14 @@ export default function CurrentFeatureDemos({ only }: { only?: CurrentDemo }) {
             {selectedQuestionData ? (
               <div>
                 <p className="text-sm text-neutral-900">“{selectedQuestionData.question}”</p>
+                <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.16em] text-neutral-400">王小丽正在查看 · 当前衣橱</p>
                 <div data-testid="chat-context" className="mt-7 grid gap-6 sm:grid-cols-2">
                   <div>
-                    <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-neutral-400">这次会参考 · 私人衣橱</p>
+                    <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-neutral-400">这次参考了什么 · 私人衣物</p>
                     <ul className="mt-3 space-y-2 text-xs text-neutral-600">{contextWardrobe.map((item) => <li key={item}>— {item}</li>)}</ul>
                   </div>
                   <div>
-                    <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-neutral-400">公共参考</p>
+                    <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-neutral-400">这次参考了什么 · 馆藏</p>
                     <ul className="mt-3 space-y-2 text-xs text-neutral-600">{contextArchive.map((item) => <li key={item}>— {item}</li>)}</ul>
                   </div>
                 </div>
@@ -346,7 +358,7 @@ export default function CurrentFeatureDemos({ only }: { only?: CurrentDemo }) {
             )}
           </div>
         </div>
-        <p className="mt-5 text-xs leading-6 text-neutral-400">介绍页使用示例对话，不调用真实 LLM，也不会消耗 API 额度。</p>
+        <p className="mt-5 text-xs leading-6 text-neutral-400">真实对话里的 Context Manifest 会列出这次实际用到的衣物和参考。介绍页只播放固定示例，不调用真实 LLM。</p>
       </section>}
     </div>
   );
