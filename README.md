@@ -1,36 +1,239 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aesthetic Archive
 
-## Getting Started
+> **AI 先帮你把衣橱弄懂，再帮你穿。**
 
-First, run the development server:
+Aesthetic Archive 是一个围绕「私人衣橱理解」设计的 AI 产品原型。
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+我最初遇到的问题很简单：衣服买得越来越多，却经常忘记自己到底有什么。
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+但继续体验现有数字衣橱后，我发现问题不只是“记不住”。传统衣橱产品通常需要逐件拍照、分类、填写属性，建库本身就很麻烦；而直接询问通用 AI 搭配建议时，它又不知道用户真正拥有哪些衣服，建议往往停留在“理论上可以这么穿”，很难完成搭配的最后一公里。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+所以我做了 Aesthetic Archive：
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**先降低衣橱进入数字世界的成本，再让 AI 真正理解这份衣橱。**
 
-## Learn More
+## Live Demo
 
-To learn more about Next.js, take a look at the following resources:
+https://aesthetic-archive.vercel.app
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+无需登录即可体验。
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+> 衣橱数据仅保存在当前浏览器，不会自动同步到其他设备。
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 核心产品链路
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 01｜用一句话记录衣服
+
+用户可以直接输入：
+
+> 棕色宽松直筒裤，春秋穿，偏休闲复古。
+
+AI 会整理出类别、颜色、材质、版型、季节、厚度、风格和使用场景等结构化信息。
+
+这些结果不会直接被当作事实保存，用户仍然可以修改，并在确认后写入衣橱。
+
+核心思路是：
+
+**AI 负责理解，人负责确认事实。**
+
+---
+
+### 02｜不只是一张衣物清单
+
+现实里的衣物关系比“属于我 / 不属于我”更复杂。
+
+Aesthetic Archive 支持多个衣橱，用来表达不同人物、场景和生活片段，例如：
+
+- 我的日常衣橱
+- 旅行衣橱
+- 共同使用的衣橱
+- 角色衣橱
+- 灵感参考
+
+衣物同时保留来源与归属，并支持：
+
+- **一起用**
+- **可借**
+- **参考**
+- **隔离**
+
+例如，一件属于 Victor 的白衬衫可以被 Irene 借用，但它仍然属于 Victor。
+
+---
+
+### 03｜让 AI 知道这次到底能看什么
+
+王小丽是 Aesthetic Archive 中的 AI Assistant。
+
+她不会直接读取所有衣橱数据。
+
+系统会先根据当前衣橱和访问关系生成可用上下文，例如：
+
+- 当前衣橱自己的衣服
+- 被允许一起使用的衣服
+- 可以借用的衣服
+- 已保存的馆藏参考
+
+被隔离的其他衣橱不会直接进入这次回答。
+
+**Context Resolver** 负责先筛选数据，
+**Context Manifest** 则向用户展示本次回答实际使用了哪些衣物和参考。
+
+因此，这里的 AI 搭配不是：
+
+> “凭常识告诉你应该买什么。”
+
+而更接近：
+
+> “先看看你真正有什么，再告诉你今天可以穿哪几件。”
+
+---
+
+## Public Archive
+
+Aesthetic Archive 也保留公共馆藏作为外部审美参考。
+
+### The Met
+
+浏览 Metropolitan Museum of Art 的服饰馆藏。
+
+馆藏内容可以被保存为 **reference**，用于之后的风格和搭配参考，但不会被当成用户真正拥有、可以直接穿进 Outfit 的衣物。
+
+### Modern Art Archive
+
+浏览 Cleveland Museum of Art 馆藏，并从作品图像中提取视觉显著色，形成配色参考。
+
+公共馆藏提供的是外部灵感，私人衣橱提供的是真实可行动信息。
+
+---
+
+## 衣橱还可能“长出”什么
+
+我更感兴趣的并不是一直增加功能，而是观察：
+
+**当真实衣橱数据慢慢积累后，它会不会自己长出一些有意思的关系。**
+
+例如：
+
+- 哪些颜色总是一起出现
+- 哪些版型反复被购买
+- 哪几件衣服经常被搭在一起
+- 看起来完全不同的衣服是否共享某些风格特征
+- 哪些衣服长期没有被使用
+- 新购买是在补足衣橱，还是重复已有结构
+
+未来，这些关系可能进一步形成个人风格图谱和长期衣橱行为线索。
+
+目前这些仍然属于探索方向，不代表项目已经产生真实统计结论。
+
+---
+
+## 未来可以延伸到哪里
+
+多衣橱和关系结构让我看到了一些进一步的使用场景：
+
+- **旅行衣橱**：临时组织某次出行真正能带走的衣服
+- **共同生活**：表达情侣、家人或室友之间可以一起用或借用的单品
+- **角色 / OC 衣橱**：为虚构人物建立独立的服装与审美语境
+- **购买前判断**：判断一件新衣服是在补缺口，还是和现有衣橱高度重复
+- **长期使用记录**：发现闲置、重复购买和实际穿着偏好
+- **跨衣橱比较**：未来在用户明确授权的情况下比较不同衣橱，而不是默认打通所有上下文
+
+---
+
+## Technical Notes
+
+项目主要使用：
+
+- Next.js
+- React
+- TypeScript
+- LLM API
+- localStorage
+- IndexedDB
+- Canvas
+- Museum Open Data
+- SSE
+- Vercel
+
+代码实现过程中使用 AI Coding 工具辅助。
+
+产品概念、需求拆解、交互流程、数据模型、上下文边界、测试标准与迭代判断由我持续定义和推进。
+
+---
+
+## 一个真实的故障案例
+
+开发过程中，上游代理曾停止提供原模型版本，导致 AI API 返回 503。
+
+前端最初又没有正确暴露错误，最终用户看到的只是：
+
+**“AI 没有说话。”**
+
+排查后，我把问题拆成两层：
+
+1. 上游模型不可用
+2. 前端错误链路没有被正确呈现
+
+随后将模型名称从产品逻辑中拆出，改为部署环境配置，并补充：
+
+- 非 2xx 错误处理
+- 可理解的失败提示
+- 重新生成入口
+- 回归测试
+
+这个过程也让我意识到，对 AI 产品而言：
+
+**模型失败时发生什么，本身也是产品体验的一部分。**
+
+---
+
+## Data Boundary
+
+当前版本没有账号系统，也没有云端私人衣橱数据库。
+
+结构化衣橱数据主要保存在浏览器 `localStorage` 中，图片等资源使用 `IndexedDB`。
+
+因此：
+
+- 数据不会自动同步到其他设备
+- 更换浏览器或浏览器 Profile 后不会自动出现原有衣橱
+- 清除站点数据后，本地衣橱可能丢失
+
+这是当前个人产品原型阶段的技术选择，不代表完整的生产级用户权限或安全体系。
+
+---
+
+## Project Status
+
+Aesthetic Archive 已完成：
+
+- AI 自然语言衣物录入
+- 结构化确认与编辑
+- 图片衣橱
+- 多衣橱
+- shared / borrowed / reference 关系
+- 上下文隔离
+- AI Assistant
+- Context Manifest
+- 公共馆藏参考
+- Modern Art 色彩分析
+- Vercel 在线部署
+- 100+ 自动化测试
+- 线上真实流程验收
+
+这是一个持续探索中的个人 AI 产品作品，而不是已经商业化的完整数字衣橱服务。
+
+---
+
+## Links
+
+**Live Demo**
+
+https://aesthetic-archive.vercel.app
+
+**Design Notes**
+
+https://aesthetic-archive.vercel.app/about
