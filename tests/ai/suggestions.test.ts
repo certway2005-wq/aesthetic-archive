@@ -10,6 +10,20 @@ import {
   validateSuggestionDescription,
 } from '../../app/lib/ai/server';
 
+const jpegDataUrl = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2Q==';
+
+const requestSuggestionWithImage = requestJsonSuggestion as unknown as (
+  kind: 'wardrobe' | 'item',
+  description: string,
+  dependencies?: Parameters<typeof requestJsonSuggestion>[2],
+  options?: { imageDataUrl?: string },
+) => ReturnType<typeof requestJsonSuggestion>;
+
+const suggestionResponse = (content = '{"suggestedName":"黑色直筒裤","category":"Pants","styleTags":["Casual"],"sceneTags":[]}') =>
+  new Response(JSON.stringify({
+    choices: [{ message: { content } }],
+  }), { status: 200, headers: { 'content-type': 'application/json' } });
+
 test('drops model-generated ids and unknown storage fields', () => {
   const suggestion = normalizeItemSuggestion({
     suggestedName: '棕色直筒裤',
@@ -240,4 +254,146 @@ test('validates parse descriptions before an upstream request', () => {
     ok: true,
     description: '一件白衬衫',
   });
+});
+
+test('keeps text-only suggestion requests on the text model with string content', async () => {
+  let capturedBody: Record<string, unknown> | undefined;
+  const result = await requestJsonSuggestion('item', '棕色直筒裤', {
+    configuration: {
+      baseUrl: 'https://proxy.example.test/v1',
+      apiKey: 'test-secret',
+      model: 'text-model',
+    },
+    fetchImpl: async (_input, init) => {
+      capturedBody = JSON.parse(String(init?.body));
+      return suggestionResponse();
+    },
+  });
+
+  assert.equal(result.ok, true);
+  assert.equal(capturedBody?.model, 'text-model');
+  const messages = capturedBody?.messages as Array<{ role: string; content: unknown }>;
+  assert.equal(typeof messages[1].content, 'string');
+  assert.equal(String(messages[1].content).includes('image_url'), false);
+});
+
+test('sends image suggestions as multimodal content on the configured vision model', async () => {
+  let capturedBody: Record<string, unknown> | undefined;
+  const configuration = {
+    baseUrl: 'https://proxy.example.test/v1',
+    apiKey: 'test-secret',
+    model: 'text-model',
+    visionModel: 'vision-model',
+  } as NonNullable<Parameters<typeof requestJsonSuggestion>[2]>['configuration'] & {
+    visionModel: string;
+  };
+
+  const result = await requestSuggestionWithImage('item', '', {
+    configuration,
+    fetchImpl: async (_input, init) => {
+      capturedBody = JSON.parse(String(init?.body));
+      return suggestionResponse();
+    },
+  }, { imageDataUrl: jpegDataUrl });
+
+  assert.deepEqual(result, {
+    ok: true,
+    status: 200,
+    suggestion: {
+      suggestedName: '黑色直筒裤',
+      category: 'bottom',
+      styleTags: ['休闲'],
+      sceneTags: [],
+    },
+  });
+  assert.equal(capturedBody?.model, 'vision-model');
+  assert.equal(capturedBody?.stream, false);
+  assert.deepEqual(capturedBody?.response_format, { type: 'json_object' });
+  const messages = capturedBody?.messages as Array<{ role: string; content: unknown }>;
+  assert.equal(
+    String(messages[0].content).includes('即使图片中没有可识别衣物'),
+    true,
+  );
+  assert.ok(Array.isArray(messages[1].content));
+  assert.deepEqual(messages[1].content[0], {
+    type: 'image_url',
+    image_url: { url: jpegDataUrl },
+  });
+  assert.equal(messages[1].content[1].type, 'text');
+});
+
+test('includes user-supplied garment facts beside the image', async () => {
+  let capturedBody: Record<string, unknown> | undefined;
+  await requestSuggestionWithImage('item', '这是冬天穿的灯芯绒裤子，比较厚', {
+    configuration: {
+      baseUrl: 'https://proxy.example.test/v1',
+      apiKey: 'test-secret',
+      model: 'text-model',
+    },
+    fetchImpl: async (_input, init) => {
+      capturedBody = JSON.parse(String(init?.body));
+      return suggestionResponse();
+    },
+  }, { imageDataUrl: jpegDataUrl });
+
+  const messages = capturedBody?.messages as Array<{
+    role: string;
+    content: Array<{ type: string; text?: string }>;
+  }>;
+  assert.equal(messages[1].content[1].type, 'text');
+  assert.equal(
+    messages[1].content[1].text?.includes('这是冬天穿的灯芯绒裤子，比较厚'),
+    true,
+  );
+});
+
+test('falls back from an absent vision model to the normal AI model', async () => {
+  let capturedBody: Record<string, unknown> | undefined;
+  await requestSuggestionWithImage('item', '', {
+    configuration: {
+      baseUrl: 'https://proxy.example.test/v1',
+      apiKey: 'test-secret',
+      model: 'current-model',
+    },
+    fetchImpl: async (_input, init) => {
+      capturedBody = JSON.parse(String(init?.body));
+      return suggestionResponse();
+    },
+  }, { imageDataUrl: jpegDataUrl });
+
+  assert.equal(capturedBody?.model, 'current-model');
+  const messages = capturedBody?.messages as Array<{ role: string; content: unknown }>;
+  assert.ok(Array.isArray(messages[1].content));
+});
+
+test('keeps image data and garment text out of upstream error logs', async () => {
+  const logs: Array<Record<string, unknown>> = [];
+  const configuration = {
+    baseUrl: 'https://proxy.example.test/v1',
+    apiKey: 'super-secret-key',
+    model: 'text-model',
+    visionModel: 'vision-model',
+  } as NonNullable<Parameters<typeof requestJsonSuggestion>[2]>['configuration'] & {
+    visionModel: string;
+  };
+
+  const result = await requestSuggestionWithImage('item', 'private garment text', {
+    configuration,
+    fetchImpl: async () => new Response('unavailable', {
+      status: 503,
+      headers: { 'x-request-id': 'vision-request-123' },
+    }),
+    log: (_event, details) => logs.push(details),
+  }, { imageDataUrl: jpegDataUrl });
+
+  assert.equal(result.ok, false);
+  assert.deepEqual(logs, [{
+    status: 503,
+    model: 'vision-model',
+    requestId: 'vision-request-123',
+  }]);
+  const serialized = JSON.stringify(logs);
+  assert.equal(serialized.includes(jpegDataUrl), false);
+  assert.equal(serialized.includes('private garment text'), false);
+  assert.equal(serialized.includes('super-secret-key'), false);
 });

@@ -9,6 +9,7 @@ import {
   CATEGORY_FILTERS,
   normalizeCategory,
 } from '../../lib/wardrobe/categories';
+import { prepareVisionImage } from '../../lib/image/prepareVisionImage';
 import { useWardrobe } from '../../lib/wardrobe/WardrobeProvider';
 import type { WardrobeItem } from '../../lib/wardrobe/types';
 
@@ -129,10 +130,15 @@ export default function ItemEditor({
     setAiLoading(true);
     setError(null);
     try {
+      const imageDataUrl = imageFile
+        ? await prepareVisionImage(imageFile)
+        : undefined;
       const response = await fetch('/api/parse/item', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ description: form.description }),
+        body: JSON.stringify(imageDataUrl
+          ? { description: form.description, imageDataUrl }
+          : { description: form.description }),
       });
       const payload: unknown = await response.json();
       if (!response.ok) {
@@ -155,8 +161,10 @@ export default function ItemEditor({
           payload.suggestion as ItemSuggestion,
         ));
       }
-    } catch {
-      setError('AI 暂时没有整理成功，可以重试，也可以直接手动填写。');
+    } catch (caught) {
+      setError(caught instanceof Error
+        ? caught.message
+        : 'AI 暂时没有整理成功，可以重试，也可以直接手动填写。');
     } finally {
       setAiLoading(false);
     }
@@ -228,10 +236,10 @@ export default function ItemEditor({
           {item && !imageFile && <span className="mt-2 block text-xs text-neutral-500">不选择新图片时保留原图。</span>}
         </label>
         <div className="flex flex-wrap items-center gap-3">
-          <button type="button" onClick={requestSuggestion} disabled={aiLoading} className="border border-neutral-900 bg-neutral-900 px-4 py-2 text-xs tracking-[0.12em] text-white disabled:opacity-50">
-            {aiLoading ? '正在整理…' : '让 AI 先整理'}
+          <button type="button" onClick={requestSuggestion} disabled={aiLoading || (!form.description.trim() && !imageFile)} className="border border-neutral-900 bg-neutral-900 px-4 py-2 text-xs tracking-[0.12em] text-white disabled:opacity-50">
+            {aiLoading ? (imageFile ? '正在识别并整理…' : '正在整理…') : (imageFile ? '让 AI 识图并整理' : '让 AI 先整理')}
           </button>
-          <span className="text-xs text-neutral-500">AI 只会先填表，保存前仍可以逐项修改。</span>
+          <span className="text-xs text-neutral-500">可以只上传图片，也可以补一句材质、季节等图片里不容易看出来的信息。AI 只会先填表，保存前仍可修改。</span>
         </div>
         {error && <p className="text-sm text-rose-700">{error}</p>}
         <div className="grid gap-5 md:grid-cols-2">
